@@ -185,3 +185,20 @@ img { display: block; max-width: 100%; height: auto; }
   .trait { grid-template-columns: 110px 1fr 36px; }
   .site-nav { gap: 16px; }
 }
+
+/* ---------- Promo Ads ---------- */
+.promo-pop, .promo-sticky a { display: block; overflow: hidden; box-shadow: 0 6px 24px rgba(0, 0, 0, .35) }
+.promo-pop img, .promo-sticky img { display: block; width: 100%; height: auto; margin: 0; border: 0 }
+.promo-pop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .72) }
+.promo-pop[hidden] { display: none }
+.promo-pop-box { position: relative; width: min(340px, 86vw); animation: sheet-in .3s ease-out both }
+.promo-pop-close, .promo-sticky-close { position: absolute; top: -14px; right: -14px; z-index: 1; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #c8841a; background: #1a120c; color: #f6dba7; font-size: 1.4rem; line-height: 1; cursor: pointer }
+.promo-sticky { position: fixed; z-index: 120; right: 26px; bottom: 26px; width: 160px; animation: sheet-in .4s ease-out both }
+.promo-sticky[hidden] { display: none }
+.promo-sticky a { border-radius: 8px; box-shadow: 0 8px 28px rgba(0, 0, 0, .6) }
+.promo-sticky-close { width: 26px; height: 26px; }
+.promo-pop-close:focus-visible, .promo-sticky-close:focus-visible { outline: 2px solid var(--amber-300); outline-offset: 2px }
+.promo-pop .ad-small, .promo-sticky .ad-small {position: absolute; font-size: 11px; font-family: Arial, Helvetica, sans-serif; background: antiquewhite; padding: 0 3px; right: 10px;}
+@media (max-width: 639px) {
+    .promo-sticky { width: 110px; right: 10px; bottom: 10px }
+}
